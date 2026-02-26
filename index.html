@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interaktiver Lebenslauf – Andi Dreshaj</title>
+  <meta name="description" content="Interaktiver Lebenslauf als Webanwendung mit HTML5, CSS und reinem JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!--
+    Strukturidee:
+    - header: Kopfbereich mit Name + Kontakt
+    - nav: Schnellnavigation zu den Abschnitten
+    - main: Inhalt als semantische Sections
+    - aside: Interaktive Steuerelemente (UI-Controls)
+    - footer: Fußbereich
+  -->
+
+  <header class="site-header" id="top">
+    <div class="header-grid">
+      <div>
+        <h1 class="title">Andi Dreshaj</h1>
+        <p class="subtitle">Student der Wirtschaftsinformatik</p>
+        <address class="contact">
+          <a class="contact-link" href="mailto:andrit00@hs-esslingen.de">andrit00@hs-esslingen.de</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a class="contact-link" href="tel:+49123456789">+49 123 456789</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <span>Esslingen am Neckar</span>
+        </address>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-theme" aria-pressed="false" title="Hell/Dunkel umschalten">
+          <span class="btn-icon" aria-hidden="true">🌓</span>
+          <span class="btn-text">Theme</span>
+        </button>
+        <button type="button" class="btn" id="btn-expand" title="Alle Abschnitte öffnen">
+          <span class="btn-icon" aria-hidden="true">▾</span>
+          <span class="btn-text">Alles öffnen</span>
+        </button>
+        <button type="button" class="btn" id="btn-collapse" title="Alle Abschnitte schließen">
+          <span class="btn-icon" aria-hidden="true">▸</span>
+          <span class="btn-text">Alles schließen</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Schnellnavigation">
+    <a href="#profil">Profil</a>
+    <a href="#ausbildung">Ausbildung</a>
+    <a href="#praxis">Praxis & Projekte</a>
+    <a href="#skills">Kenntnisse</a>
+    <a href="#hobbys">Hobbys</a>
+  </nav>
+
+  <main class="container">
+    <section class="card section" id="profil" data-section>
+      <header class="section-head">
+        <h2>Profil</h2>
+        <button type="button" class="toggle" data-toggle aria-expanded="true" aria-controls="profil-content">
+          <span class="toggle-label">Ein-/Ausblenden</span>
+          <span class="toggle-arrow" aria-hidden="true">▼</span>
+        </button>
+      </header>
+
+      <div class="section-body" id="profil-content" data-collapsible>
+        <p>
+          Ich bin Student der Wirtschaftsinformatik mit Fokus auf Webentwicklung, Datenbanken und
+          KI-Anwendungen. Ich arbeite gern strukturiert, lerne schnell und setze Wissen praktisch in kleinen Projekten um.
+        </p>
+
+        <ul class="bullets">
+          <li><strong>Interessen:</strong> Web-Apps, UI/UX, Datenmodelle, Automatisierung</li>
+          <li><strong>Ziel:</strong> saubere, verständliche Lösungen – lieber robust als „quick & dirty“</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section" id="ausbildung" data-section>
+      <header class="section-head">
+        <h2>Ausbildung</h2>
+        <button type="button" class="toggle" data-toggle aria-expanded="true" aria-controls="edu-content">
+          <span class="toggle-label">Ein-/Ausblenden</span>
+          <span class="toggle-arrow" aria-hidden="true">▼</span>
+        </button>
+      </header>
+
+      <div class="section-body" id="edu-content" data-collapsible>
+        <article class="cv-item" data-item>
+          <div class="cv-top">
+            <h3>Hochschule Esslingen</h3>
+            <p class="cv-time"><time datetime="2022">seit 2022</time></p>
+          </div>
+          <p>Wirtschaftsinformatik (B.Sc.)</p>
+
+          <button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false" aria-controls="edu-detail-1">
+            Details anzeigen <span aria-hidden="true">+</span>
+          </button>
+          <div class="detail" id="edu-detail-1" data-collapsible>
+            <ul class="bullets">
+              <li>Schwerpunkte: Datenbanken, Rechnernetze, Software Engineering</li>
+              <li>Praxis: kleine Laborprojekte (HTML/CSS/JS) und Java-Projekte</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cv-item" data-item>
+          <div class="cv-top">
+            <h3>Kaufmännische Schule Stuttgart Nord</h3>
+            <p class="cv-time"><time datetime="2016">2016</time> – <time datetime="2018">2018</time></p>
+          </div>
+          <p>Fachhochschulreife</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" id="praxis" data-section>
+      <header class="section-head">
+        <h2>Praxis & Projekte</h2>
+        <button type="button" class="toggle" data-toggle aria-expanded="true" aria-controls="xp-content">
+          <span class="toggle-label">Ein-/Ausblenden</span>
+          <span class="toggle-arrow" aria-hidden="true">▼</span>
+        </button>
+      </header>
+
+      <div class="section-body" id="xp-content" data-collapsible>
+        <article class="cv-item" data-item>
+          <div class="cv-top">
+            <h3>Interaktiver Lebenslauf (Labor)</h3>
+            <p class="cv-time"><time datetime="2025-10">Okt 2025</time></p>
+          </div>
+          <p>Umsetzung als Webanwendung mit semantischem HTML, CSS-Layout und JavaScript-Interaktionen.</p>
+
+          <button type="button" class="mini-toggle" data-mini-toggle aria-expanded="false" aria-controls="xp-detail-1">
+            Was ist interaktiv? <span aria-hidden="true">+</span>
+          </button>
+          <div class="detail" id="xp-detail-1" data-collapsible>
+            <ul class="bullets">
+              <li>Abschnitte ein-/ausblenden (Accordion-Logik optional)</li>
+              <li>Skill-Balken werden per JavaScript animiert</li>
+              <li>Theme-Umschalter (Hell/Dunkel) + Speicherung in localStorage</li>
+              <li>Filter für Skills (z. B. nur „Web“, „Backend“)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cv-item" data-item>
+          <div class="cv-top">
+            <h3>Java/SQL Mini-Projekte</h3>
+            <p class="cv-time"><time datetime="2025">2025</time></p>
+          </div>
+          <p>Übungsprojekte zu Datenbanken (SQL), GUI-Logik und Strukturierung von Code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" id="skills" data-section>
+      <header class="section-head">
+        <h2>Kenntnisse</h2>
+        <button type="button" class="toggle" data-toggle aria-expanded="true" aria-controls="skills-content">
+          <span class="toggle-label">Ein-/Ausblenden</span>
+          <span class="toggle-arrow" aria-hidden="true">▼</span>
+        </button>
+      </header>
+
+      <div class="section-body" id="skills-content" data-collapsible>
+        <div class="skill-controls">
+          <label for="skill-filter" class="label">Filter:</label>
+          <select id="skill-filter">
+            <option value="all">Alle</option>
+            <option value="web">Web</option>
+            <option value="backend">Backend</option>
+            <option value="db">Datenbanken</option>
+            <option value="tools">Tools</option>
+          </select>
+
+          <button type="button" class="btn small" id="btn-animate">
+            Skill-Balken animieren
+          </button>
+        </div>
+
+        <ul class="skills" id="skills-list">
+          <!-- data-level wird von JS genutzt, um Balken zu animieren -->
+          <li class="skill" data-skill="backend" data-level="80">
+            <div class="skill-row">
+              <span class="skill-name">Java</span>
+              <span class="skill-level" aria-label="Level 80 von 100">80%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+
+          <li class="skill" data-skill="backend" data-level="70">
+            <div class="skill-row">
+              <span class="skill-name">C</span>
+              <span class="skill-level">70%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+
+          <li class="skill" data-skill="web" data-level="75">
+            <div class="skill-row">
+              <span class="skill-name">HTML5 / CSS</span>
+              <span class="skill-level">75%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+
+          <li class="skill" data-skill="web" data-level="70">
+            <div class="skill-row">
+              <span class="skill-name">JavaScript (Vanilla)</span>
+              <span class="skill-level">70%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+
+          <li class="skill" data-skill="db" data-level="75">
+            <div class="skill-row">
+              <span class="skill-name">SQL / Datenbankdesign</span>
+              <span class="skill-level">75%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+
+          <li class="skill" data-skill="tools" data-level="65">
+            <div class="skill-row">
+              <span class="skill-name">Git / Debugging</span>
+              <span class="skill-level">65%</span>
+            </div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section" id="hobbys" data-section>
+      <header class="section-head">
+        <h2>Hobbys</h2>
+        <button type="button" class="toggle" data-toggle aria-expanded="true" aria-controls="hobby-content">
+          <span class="toggle-label">Ein-/Ausblenden</span>
+          <span class="toggle-arrow" aria-hidden="true">▼</span>
+        </button>
+      </header>
+
+      <div class="section-body" id="hobby-content" data-collapsible>
+        <ul class="chips">
+          <li>Hundespaziergänge</li>
+          <li>Gaming</li>
+          <li>Sport</li>
+        </ul>
+
+        <p class="hint">
+          Tipp: Klicke auf die Abschnitte, nutze den Filter bei den Skills oder schalte das Theme um.
+        </p>
+      </div>
+    </section>
+
+    <aside class="card section" aria-label="Hinweise" id="hinweise">
+      <h2>Reflexion (kurz)</h2>
+      <ul class="bullets small">
+        <li><strong>Struktur:</strong> Semantische Elemente (header/nav/main/section/article/footer) für klare Gliederung.</li>
+        <li><strong>Gestaltung:</strong> Kartenlayout, Abstände, Typografie und Kontraste für Übersichtlichkeit.</li>
+        <li><strong>Interaktivität:</strong> Toggling, Filter, Theme, animierte Skill-Balken für bessere Nutzerführung.</li>
+      </ul>
+    </aside>
+
+    <p class="backtop"><a href="#top">↑ Nach oben</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Andi Dreshaj – Digitaler Lebenslauf</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
